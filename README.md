@@ -75,11 +75,6 @@ At Airspan Networks I build AI products for network incident investigation with 
 
 **AI agents and RAG**
 
-- [agentops-sentinel](https://github.com/waveweaver/agentops-sentinel) — A supervisor/critique agent framework for support-ticket triage: bounded, observable and self-correcting.
-- [agentgate](https://github.com/waveweaver/agentgate) — A policy-and-budget-enforcing gateway between LLM agents and your internal REST APIs.
-- [contextforge](https://github.com/waveweaver/contextforge) — A self-hostable docs answer bot that cites its sources and abstains when it isn't sure.
-- [driftguard-llm](https://github.com/waveweaver/driftguard-llm) — Catch silent RAG/LLM quality regressions before your users do.
-- [replayagent](https://github.com/waveweaver/replayagent) — A single-node durable execution runtime for LLM agents, in the style of Temporal.
 - [3gpp-rag](https://github.com/waveweaver/3gpp-rag) — Standards Q&A over 3GPP specifications with hybrid BM25 + ChromaDB retrieval fused by Reciprocal Rank Fusion and a local LLM.
 - [rag-fundamentals-lab](https://github.com/waveweaver/rag-fundamentals-lab) — Parsers, chunkers, vector stores and end-to-end RAG demos covering each stage of a retrieval-augmented generation pipeline.
 - [supportiq-analytics](https://github.com/waveweaver/supportiq-analytics) — AI-Powered Customer Support Analytics That Reduces Support Costs by 30%
