@@ -1,39 +1,33 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
-  <img src="./assets/bento-light.svg" alt="Harsha Guntaka: Software Engineer | Full Stack AI Products | Agentic AI" width="100%" />
+  <img src="./assets/bento-light.svg" alt="Harsha Guntaka: AI/ML Engineer | On-device ML, LLMs and wireless AI" width="100%" />
 </picture>
 
 ## ✦ About
 
-I'm an AI software engineer. I build LLM agent workflows with LangGraph and tool calling, RAG pipelines with inspectable citations, and the evaluations that prove they work, then ship them end to end across React/TypeScript interfaces, Python/FastAPI services, PostgreSQL and AWS. Over **4+ years**, I've shipped AI incident-investigation tools, event processing pipelines, and diagnostic interfaces; on Airspan's investigation workspace, evaluation-led fixes raised agent task completion from **82% to 94%**.
+I'm an AI/ML engineer with a background in wireless networks. I train, compress and deploy ML models that predict how 5G and Open RAN networks behave: forecasting with time series foundation models, reinforcement learning for RAN slicing, beam prediction, and small models that run on a phone in microseconds. I quantize and benchmark LLMs for on-device inference, and build LLM agents and RAG pipelines with the evaluations that prove they work. Every project reports results against simple baselines, including the ones where the model does not win.
 
-## ✦ Selected work
+At Airspan Networks I build AI products for network incident investigation with LangGraph agents and RAG; evaluation-led fixes raised agent task completion from **82% to 94%**. Over **4+ years** I've shipped AI tools, event pipelines and diagnostic interfaces across Python, TypeScript, PostgreSQL and AWS.
 
-| Project | What it does | Impact | Stack |
+## ✦ Selected AI/ML work
+
+| Project | What it does | Result | Stack |
 |---------|-------------|--------|-------|
-| Network Investigation Workspace | AI product for incident investigation, evidence retrieval, and saved findings | Increased weekly active usage from **38% to 71%** of enabled users; improved task completion from **82% to 94%** through retrieval and validation improvements | React, TypeScript, Python, FastAPI, PostgreSQL, LangGraph, AWS, Docker |
-| agentops-sentinel | Supervisor/critique agent framework for support-ticket triage with tool-using sub-agents and a bounded self-critique loop | Step, budget and timeout guardrails with OpenTelemetry traces; **84** tests at **96%** coverage | Python, OpenTelemetry, Anthropic/OpenAI |
-| agentgate | Policy-and-budget gateway between LLM agents and internal REST APIs | Fail-closed tool policies, Redis rate limits and cost budgets, audit log with replay; **81** tests at **99%** coverage | Python, FastAPI, Redis, PostgreSQL |
-| contextforge | Docs answer bot that cites its sources and abstains when retrieval confidence is low | **0%** hallucination and **80%** accuracy on a 30-case eval, enforced in CI | TypeScript, Next.js, pgvector |
-| driftguard-llm | RAG service with embedding-drift detection and LLM-as-judge scoring on its hot path | Catches silent quality regressions and flags documents for re-embedding | Python, FastAPI, Prometheus, Grafana |
-| replayagent | Temporal-style durable execution runtime for LLM agents | Crashed workflows resume without repeating finished work; **156** tests at **95%** branch coverage | Python, SQLite |
-| Infrastructure Investigation Dashboard | Web product for event visibility, diagnostics, and investigation workflows | Reduced p95 API latency from **800ms to 310ms** by fixing inefficient queries and missing indexes | Python, FastAPI, PostgreSQL, React, TypeScript, pytest |
-| ratevault | Motor insurance quote engine with bitemporal rate tables for exact historical repricing | Live browser demo | TypeScript, NestJS, PostgreSQL, Redis, Docker |
-| gridboard | Real-time dispatch console that downsamples under backpressure and marks stale data explicitly | Prevents silent data loss on reconnection with Redis streams and WebSocket backpressure handling | TypeScript, Next.js, Fastify, TimescaleDB, Redis, WebSockets |
-| resumable | Server-sent events library with bounded replay buffer and explicit GAP signals | Reconnecting clients never silently skip events with Last-Event-ID contract | TypeScript, Fastify, React, Redis |
-| consentpath | Multi-site clinical trial enrolment app with PostgreSQL row-level security | Authorization proved by negative-authz test matrix over every role, resource, and action | TypeScript, Remix, PostgreSQL, SQL, FHIR |
+| [on-device-llm](https://github.com/waveweaver/on-device-llm) | 18 llama.cpp quantizations of Qwen2.5-0.5B scored by KL divergence from fp16, throughput, time to first token and memory | Importance matrix cuts KL divergence by **13-30%**; Q4_K_M + imatrix: **469 MiB**, **45 tok/s** on 4 CPU threads, KLD **0.027** | llama.cpp, GGUF, Python |
+| [on-device-wireless-intelligence](https://github.com/waveweaver/on-device-wireless-intelligence) | Phone-side 5G link prediction from radio KPIs: next-5 s throughput, drop warning, driving vs static | **-22%** MAE vs last value; drop-warning PR-AUC **0.42 vs 0.22**; MLP runs in **3.8 µs** in a header-only C++ runtime | PyTorch, scikit-learn, ONNX, C++ |
+| [telecom-timeseries-forecasting](https://github.com/waveweaver/telecom-timeseries-forecasting) | 5G testbed KPI forecasting with Chronos-2 (zero-shot, covariates, LoRA) vs baselines; reproduction of the TelecomTS benchmark | LoRA-tuned Chronos-2 **-27%** MASE on traffic volume; found the upstream split leaks time (**84%** of test chunks adjacent to training) | PyTorch, Chronos-2, LoRA |
+| [oran-rl-optimization](https://github.com/waveweaver/oran-rl-optimization) | RAN slicing control on replayed Colosseum data: reproduction of the released COMMAG DRL agents, then PPO/DQN vs bandits | Found **2 input bugs** in the released agents; Thompson sampling regret **241** vs PPO 1,251 and DQN 3,609 | Stable-Baselines3, TensorFlow, Python |
+| [cpp-ml-inference-runtime](https://github.com/waveweaver/cpp-ml-inference-runtime) | C++20 CPU inference runtime: AVX2/FMA and int8 GEMM kernels, graph executor with memory planner, ONNX converter | **137.6 GFLOP/s** GEMM on 4 threads; int8 **2.5x** faster on a memory-bound MLP; planner saves **67%** of activation memory | C++20, AVX2, ONNX Runtime |
+| [wireless-beam-prediction](https://github.com/waveweaver/wireless-beam-prediction) | Beam selection for a 32-antenna base station from ray-traced DeepMIMO channels, evaluated on unseen map tiles | Beam sweep cut from **64 to 11** measurements for about **1 dB** of loss | PyTorch, scikit-learn |
+| [ran-ml-prediction](https://github.com/waveweaver/ran-ml-prediction) | Throughput forecasting, traffic classification and anomaly detection on Open RAN KPIs with leakage-safe splits | XGBoost **-24%** MAE vs persistence, explained with SHAP | XGBoost, scikit-learn, SHAP |
+| Network Investigation Workspace (Airspan) | AI product for incident investigation, evidence retrieval and saved findings | Weekly active usage **38% to 71%**; task completion **82% to 94%** | LangGraph, RAG, Python, FastAPI, React, AWS |
 
 <details>
-<summary>Network Investigation Workspace, in depth</summary>
+<summary>More ML and systems for wireless</summary>
 
-Increased weekly active usage from **38% to 71%** of enabled users. Improved task completion from **82% to 94%**.
-
-</details>
-
-<details>
-<summary>Infrastructure Investigation Dashboard, in depth</summary>
-
-Reduced p95 API latency from **800ms to 310ms**.
+- [cpp-intelligent-scheduler](https://github.com/waveweaver/cpp-intelligent-scheduler): C++20 5G MAC scheduler simulator with a learned 161-parameter policy trained by the cross-entropy method; fused fp32 inference is **2.5x** faster than the naive path.
+- [oran-kpi-analytics](https://github.com/waveweaver/oran-kpi-analytics): **65.3 million** O-RAN KPI reports ingested with DuckDB, data-quality checks, and paired statistical tests of scheduling policies.
+- [sdr-rf-intelligence-toolkit](https://github.com/waveweaver/sdr-rf-intelligence-toolkit): OFDM sync and EVM, CFAR detection, cumulant modulation classification, SigMF I/O and PTP timing analysis, validated on synthetic signals with known impairments.
 
 </details>
 
@@ -41,7 +35,7 @@ Reduced p95 API latency from **800ms to 310ms**.
 
 | Period | Role | Company | Highlights |
 |--------|------|---------|------------|
-| *Sep 2024 – Present* | Software Engineer, AI Product Engineering | Airspan Networks | Increased weekly active usage from **38% to 71%** and task completion from **82% to 94%** on Network Investigation Workspace. |
+| *Sep 2024 – Present* | Software Engineer, AI Product Engineering | Airspan Networks | Built LangGraph agents and RAG for network incident investigation; weekly active usage **38% to 71%**, task completion **82% to 94%**. |
 | *Dec 2021 – Aug 2023* | Member of Technical Staff, Backend Systems | Rakuten Symphony | Reduced p95 API latency from **800ms to 310ms** on Infrastructure Investigation Dashboard. |
 
 ## ✦ Credentials
@@ -56,12 +50,28 @@ Reduced p95 API latency from **800ms to 310ms**.
 ## ✦ Toolbox
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,js,html,css,react,fastapi,postgres,redis,aws,docker,githubactions&theme=dark&perline=8" alt="py, ts, js, html, css, react, fastapi, postgres, redis, aws, docker, githubactions" />
+  <img src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,sklearn,cpp,ts,react,fastapi,postgres,redis,aws,docker,githubactions&theme=dark&perline=8" alt="py, pytorch, tensorflow, sklearn, cpp, ts, react, fastapi, postgres, redis, aws, docker, githubactions" />
 </p>
 
 <p align="center"><a href="mailto:harsha.guntaka31@gmail.com"><b>Email</b></a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/harshaguntaka/"><b>LinkedIn</b></a> &nbsp;·&nbsp; <a href="https://github.com/waveweaver"><b>GitHub</b></a></p>
 
 ## ✦ Projects
+
+**On-device ML and LLMs**
+
+- [on-device-llm](https://github.com/waveweaver/on-device-llm) — Small LLM on a laptop CPU with llama.cpp: 18 quantizations of Qwen2.5-0.5B scored by KL divergence, throughput, time to first token and memory.
+- [on-device-wireless-intelligence](https://github.com/waveweaver/on-device-wireless-intelligence) — On-device 5G link prediction from phone KPIs, with ONNX int8 export and a 4 µs header-only C++ runtime.
+- [cpp-ml-inference-runtime](https://github.com/waveweaver/cpp-ml-inference-runtime) — C++20 CPU inference runtime: AVX2/FMA and int8 GEMM kernels, memory planner, ONNX converter, benchmarked against ONNX Runtime.
+
+**ML for wireless and Open RAN**
+
+- [telecom-timeseries-forecasting](https://github.com/waveweaver/telecom-timeseries-forecasting) — Forecasting 5G testbed KPIs with Chronos-2 foundation models (zero-shot, covariates, LoRA) vs baselines.
+- [oran-rl-optimization](https://github.com/waveweaver/oran-rl-optimization) — RAN slicing control: reproduction of the COMMAG DRL agents and an RL vs bandit comparison.
+- [wireless-beam-prediction](https://github.com/waveweaver/wireless-beam-prediction) — Position-aided beam prediction and shorter beam sweeps on DeepMIMO ray-traced channels.
+- [ran-ml-prediction](https://github.com/waveweaver/ran-ml-prediction) — Throughput forecasting, traffic classification and anomaly detection on O-RAN KPIs.
+- [cpp-intelligent-scheduler](https://github.com/waveweaver/cpp-intelligent-scheduler) — C++20 5G MAC scheduler simulator with a learned MLP policy and fp32/int8 inference.
+- [oran-kpi-analytics](https://github.com/waveweaver/oran-kpi-analytics) — Open RAN slice KPI analytics on 65M Colosseum reports with DuckDB and paired statistical tests.
+- [sdr-rf-intelligence-toolkit](https://github.com/waveweaver/sdr-rf-intelligence-toolkit) — SDR and RF signal analysis: OFDM sync and EVM, CFAR, modulation classification, SigMF, PTP timing.
 
 **AI agents and RAG**
 
