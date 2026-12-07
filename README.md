@@ -90,3 +90,16 @@ At Airspan Networks I build AI products for network incident investigation with 
 - [lastknowngood](https://github.com/waveweaver/lastknowngood) — A backup recovery drill harness that measures real RTO and RPO by running restores and tests backup immutability by attempting deletion in a sealed lab.
 - [blastgraph](https://github.com/waveweaver/blastgraph) — Cloud IAM analysis that builds a privilege graph and finds multi-hop escalation paths to crown-jewel resources, instead of listing over-permissive policies one…
 - [erasure](https://github.com/waveweaver/erasure) — GDPR erasure driven by column-level lineage across multiple data stores, verified by an adversary that tries to re-identify the person who was just deleted.
+
+**Forked projects** (forks of MIT-licensed [SlateGitOrg](https://github.com/SlateGitOrg) projects; the original authors are credited in each repository)
+
+- [quantfrontier](https://github.com/waveweaver/quantfrontier) — Quality and latency trade-off of quantised models on downstream tasks.
+- [modelcanary](https://github.com/waveweaver/modelcanary) — Shadow and canary rollout of ONNX models with sequential promote/rollback tests.
+- [receiptlens](https://github.com/waveweaver/receiptlens) — Flutter receipt scanner with on-device OCR and TFLite categorisation.
+- [judgeaudit](https://github.com/waveweaver/judgeaudit) — Bias and agreement audit of an LLM-as-judge, with bootstrap CIs.
+- [labelbudget](https://github.com/waveweaver/labelbudget) — Active-learning benchmark: labels needed to reach a target accuracy vs random.
+- [dagcache](https://github.com/waveweaver/dagcache) — Content-addressed, cached, parallel pipeline runner for reproducible ML workflows.
+- [hierforecast](https://github.com/waveweaver/hierforecast) — Hierarchically reconciled energy demand forecasts scored on pinball loss.
+- [asofrag](https://github.com/waveweaver/asofrag) — Date-aware RAG over versioned policy clauses, with a citation-validity eval.
+- [falsehit](https://github.com/waveweaver/falsehit) — Semantic cache for LLM calls with a threshold fitted to bound false hits.
+- [routeset](https://github.com/waveweaver/routeset) — LLM complaint routing with conformal prediction sets and per-class calibration.
