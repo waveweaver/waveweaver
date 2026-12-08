@@ -75,7 +75,8 @@ At Airspan Networks I build AI products for network incident investigation with 
 
 **AI agents and RAG**
 
-- [3gpp-rag](https://github.com/waveweaver/3gpp-rag) — Standards Q&A over 3GPP specifications with hybrid BM25 + ChromaDB retrieval fused by Reciprocal Rank Fusion and a local LLM.
+- [3gpp-rag](https://github.com/waveweaver/3gpp-rag) — Standards Q&A over 3GPP specifications with hybrid BM25 + ChromaDB retrieval and a local LLM; clause-level benchmark where OTel-Embedding-600M beats BM25 (MRR@10 0.735 vs 0.516) and release filtering removes all wrong-release hits.
+- [telecom-llm-evaluation](https://github.com/waveweaver/telecom-llm-evaluation) — Six small LLMs on 3,096 GSMA Open Telco questions with paired tests and calibration; the telecom-tuned Llama-3.2-1B is 15–24 points worse than its parent, and Qwen2.5-1.5B is best on every benchmark.
 - [rag-fundamentals-lab](https://github.com/waveweaver/rag-fundamentals-lab) — Parsers, chunkers, vector stores and end-to-end RAG demos covering each stage of a retrieval-augmented generation pipeline.
 - [supportiq-analytics](https://github.com/waveweaver/supportiq-analytics) — AI-Powered Customer Support Analytics That Reduces Support Costs by 30%
 
