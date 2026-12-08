@@ -14,7 +14,7 @@ At Airspan Networks I build AI products for network incident investigation with 
 | Project | What it does | Result | Stack |
 |---------|-------------|--------|-------|
 | [on-device-llm](https://github.com/waveweaver/on-device-llm) | 18 llama.cpp quantizations of Qwen2.5-0.5B scored by KL divergence from fp16, throughput, time to first token and memory | Importance matrix cuts KL divergence by **13-30%**; Q4_K_M + imatrix: **469 MiB**, **45 tok/s** on 4 CPU threads, KLD **0.027** | llama.cpp, GGUF, Python |
-| [on-device-wireless-intelligence](https://github.com/waveweaver/on-device-wireless-intelligence) | Phone-side 5G link prediction from radio KPIs: next-5 s throughput, drop warning, driving vs static | **-22%** MAE vs last value; drop-warning PR-AUC **0.42 vs 0.22**; MLP runs in **3.8 µs** in a header-only C++ runtime | PyTorch, scikit-learn, ONNX, C++ |
+| [on-device-wireless-intelligence](https://github.com/waveweaver/on-device-wireless-intelligence) | 5G link prediction from phone-logged radio KPIs (offline replay on a PC, not run on a phone): next-5 s throughput, drop warning, driving vs static | **-22%** MAE vs last value; drop-warning PR-AUC **0.42 vs 0.22**; MLP runs in **3.8 µs** in a header-only C++ runtime | PyTorch, scikit-learn, ONNX, C++ |
 | [telecom-timeseries-forecasting](https://github.com/waveweaver/telecom-timeseries-forecasting) | 5G testbed KPI forecasting with Chronos-2 (zero-shot, covariates, LoRA) vs baselines; reproduction of the TelecomTS benchmark | LoRA-tuned Chronos-2 **-27%** MASE on traffic volume; found the upstream split leaks time (**84%** of test chunks adjacent to training) | PyTorch, Chronos-2, LoRA |
 | [oran-rl-optimization](https://github.com/waveweaver/oran-rl-optimization) | RAN slicing control on replayed Colosseum data: reproduction of the released COMMAG DRL agents, then PPO/DQN vs bandits | Found **2 input bugs** in the released agents; Thompson sampling regret **241** vs PPO 1,251 and DQN 3,609 | Stable-Baselines3, TensorFlow, Python |
 | [cpp-ml-inference-runtime](https://github.com/waveweaver/cpp-ml-inference-runtime) | C++20 CPU inference runtime: AVX2/FMA and int8 GEMM kernels, graph executor with memory planner, ONNX converter | **137.6 GFLOP/s** GEMM on 4 threads; int8 **2.5x** faster on a memory-bound MLP; planner saves **67%** of activation memory | C++20, AVX2, ONNX Runtime |
@@ -25,7 +25,7 @@ At Airspan Networks I build AI products for network incident investigation with 
 <details>
 <summary>More ML and systems for wireless</summary>
 
-- [cpp-intelligent-scheduler](https://github.com/waveweaver/cpp-intelligent-scheduler): C++20 5G MAC scheduler simulator with a learned 161-parameter policy trained by the cross-entropy method; fused fp32 inference is **2.5x** faster than the naive path.
+- [cpp-intelligent-scheduler](https://github.com/waveweaver/cpp-intelligent-scheduler): C++20 MAC scheduler simulator (LTE numerology) with a learned 161-parameter policy trained by the cross-entropy method; fused fp32 inference is **2.5x** faster than the naive path.
 - [oran-kpi-analytics](https://github.com/waveweaver/oran-kpi-analytics): **65.3 million** O-RAN KPI reports ingested with DuckDB, data-quality checks, and paired statistical tests of scheduling policies.
 - [sdr-rf-intelligence-toolkit](https://github.com/waveweaver/sdr-rf-intelligence-toolkit): OFDM sync and EVM, CFAR detection, cumulant modulation classification, SigMF I/O and PTP timing analysis, validated on synthetic signals with known impairments.
 
@@ -60,7 +60,7 @@ At Airspan Networks I build AI products for network incident investigation with 
 **On-device ML and LLMs**
 
 - [on-device-llm](https://github.com/waveweaver/on-device-llm) — Small LLM on a laptop CPU with llama.cpp: 18 quantizations of Qwen2.5-0.5B scored by KL divergence, throughput, time to first token and memory.
-- [on-device-wireless-intelligence](https://github.com/waveweaver/on-device-wireless-intelligence) — On-device 5G link prediction from phone KPIs, with ONNX int8 export and a 4 µs header-only C++ runtime.
+- [on-device-wireless-intelligence](https://github.com/waveweaver/on-device-wireless-intelligence) — 5G link prediction from phone-logged KPIs, replayed offline on a PC, with ONNX int8 export and a 4 µs (laptop CPU) header-only C++ runtime.
 - [cpp-ml-inference-runtime](https://github.com/waveweaver/cpp-ml-inference-runtime) — C++20 CPU inference runtime: AVX2/FMA and int8 GEMM kernels, memory planner, ONNX converter, benchmarked against ONNX Runtime.
 
 **ML for wireless and Open RAN**
@@ -69,7 +69,7 @@ At Airspan Networks I build AI products for network incident investigation with 
 - [oran-rl-optimization](https://github.com/waveweaver/oran-rl-optimization) — RAN slicing control: reproduction of the COMMAG DRL agents and an RL vs bandit comparison.
 - [wireless-beam-prediction](https://github.com/waveweaver/wireless-beam-prediction) — Position-aided beam prediction and shorter beam sweeps on DeepMIMO ray-traced channels.
 - [ran-ml-prediction](https://github.com/waveweaver/ran-ml-prediction) — Throughput forecasting, traffic classification and anomaly detection on O-RAN KPIs.
-- [cpp-intelligent-scheduler](https://github.com/waveweaver/cpp-intelligent-scheduler) — C++20 5G MAC scheduler simulator with a learned MLP policy and fp32/int8 inference.
+- [cpp-intelligent-scheduler](https://github.com/waveweaver/cpp-intelligent-scheduler) — C++20 MAC scheduler simulator (LTE numerology) with a learned MLP policy and fp32/int8 inference.
 - [oran-kpi-analytics](https://github.com/waveweaver/oran-kpi-analytics) — Open RAN slice KPI analytics on 65M Colosseum reports with DuckDB and paired statistical tests.
 - [sdr-rf-intelligence-toolkit](https://github.com/waveweaver/sdr-rf-intelligence-toolkit) — SDR and RF signal analysis: OFDM sync and EVM, CFAR, modulation classification, SigMF, PTP timing.
 
@@ -90,16 +90,3 @@ At Airspan Networks I build AI products for network incident investigation with 
 - [lastknowngood](https://github.com/waveweaver/lastknowngood) — A backup recovery drill harness that measures real RTO and RPO by running restores and tests backup immutability by attempting deletion in a sealed lab.
 - [blastgraph](https://github.com/waveweaver/blastgraph) — Cloud IAM analysis that builds a privilege graph and finds multi-hop escalation paths to crown-jewel resources, instead of listing over-permissive policies one…
 - [erasure](https://github.com/waveweaver/erasure) — GDPR erasure driven by column-level lineage across multiple data stores, verified by an adversary that tries to re-identify the person who was just deleted.
-
-**Forked projects** (forks of MIT-licensed [SlateGitOrg](https://github.com/SlateGitOrg) projects; the original authors are credited in each repository)
-
-- [quantfrontier](https://github.com/waveweaver/quantfrontier) — Quality and latency trade-off of quantised models on downstream tasks.
-- [modelcanary](https://github.com/waveweaver/modelcanary) — Shadow and canary rollout of ONNX models with sequential promote/rollback tests.
-- [receiptlens](https://github.com/waveweaver/receiptlens) — Flutter receipt scanner with on-device OCR and TFLite categorisation.
-- [judgeaudit](https://github.com/waveweaver/judgeaudit) — Bias and agreement audit of an LLM-as-judge, with bootstrap CIs.
-- [labelbudget](https://github.com/waveweaver/labelbudget) — Active-learning benchmark: labels needed to reach a target accuracy vs random.
-- [dagcache](https://github.com/waveweaver/dagcache) — Content-addressed, cached, parallel pipeline runner for reproducible ML workflows.
-- [hierforecast](https://github.com/waveweaver/hierforecast) — Hierarchically reconciled energy demand forecasts scored on pinball loss.
-- [asofrag](https://github.com/waveweaver/asofrag) — Date-aware RAG over versioned policy clauses, with a citation-validity eval.
-- [falsehit](https://github.com/waveweaver/falsehit) — Semantic cache for LLM calls with a threshold fitted to bound false hits.
-- [routeset](https://github.com/waveweaver/routeset) — LLM complaint routing with conformal prediction sets and per-class calibration.
