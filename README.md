@@ -7,34 +7,38 @@
 
 **Wireless Systems & Software Engineer | Python, C++, SQL | 5G NR, Open RAN | AI/ML**
 
-I write **Python, C++ and SQL**, and my background is electronics and communication engineering, so most of my work sits where software meets **LTE, 5G NR and Open RAN**. That covers RAN scheduling and slicing, beam management, RF signal processing, KPI data pipelines, and ML models small enough to run in microseconds in C++. I also build LLM agents, RAG and model evaluations, along with the backend services around them. Every project reports results against a simple baseline, including the ones where the model does not win.
+I build **C and C++ protocol software** for **LTE, 5G NR and Open RAN**: MAC scheduling and HARQ, RLC and PDCP data paths, RRC and NGAP procedures, and real-time debugging on Linux. I have also integrated Qualcomm modems and tested them over emulated satellite (NTN) channels.
 
-I have **4+ years** of professional experience building backend systems and AI products:
+I have **4 years** of professional experience:
 
-- At **Rakuten Symphony** I built Python REST APIs, asynchronous workers and PostgreSQL event histories. Fixing SQL queries and indexes cut p95 API latency from **800 ms to 310 ms**.
-- At **Airspan Networks** I build LangGraph agents and RAG for network incident investigation. Evaluation-led fixes raised agent task completion from **82% to 94%**.
+- At **Airspan Networks** I work on LTE and 5G RAN software. MAC scheduler work cut p95 queueing delay from **38 to 24 ms** at 80% sector load.
+- At **Cloud Data Technologies** I integrated Qualcomm modems for LTE, 5G NR and NTN connectivity.
+- At **Altiostar Networks (Rakuten Symphony)** I developed Open RAN L2/L3 software. A scheduler rewrite cut p99 UE selection time on ARM from **112 to 69 µs**.
+
+Alongside C++, I use **Python and SQL** for KPI analysis and test automation. The projects below extend that into applied AI/ML, RAG over 3GPP specifications, databases and backend services.
 
 ## ✦ Skills
 
 | Area | Skills |
 |------|--------|
-| Programming and software engineering | **Python**, **C++20**, **SQL**, TypeScript, CMake, GoogleTest, pytest |
-| Databases and data engineering | PostgreSQL, DuckDB, query and index tuning, SQLite, data modeling, data-layer authorisation, schema migration analysis, event ingestion pipelines, Redis, pgvector |
-| LTE, 5G NR and Open RAN | LTE MAC scheduling, 5G NR link KPIs, O-RAN KPIs and RAN slicing, beam management, 3GPP specifications, Colosseum datasets |
-| Wireless, RF and DSP | OFDM timing and frequency sync, EVM, IQ imbalance, CFAR detection, modulation classification, SigMF, PTP timing, ray-traced MIMO channels (DeepMIMO) |
-| Applied AI/ML | PyTorch, scikit-learn, XGBoost, deep learning, reinforcement learning (PPO, DQN, bandits), Chronos-2 forecasting, LoRA, SHAP, leakage-safe evaluation |
-| LLMs, RAG and agents | LangGraph, tool calling, RAG, hybrid retrieval (BM25 + vector), ChromaDB, Ollama, LLM evaluation and calibration |
-| Embedded intelligence and inference | C++ inference kernels (AVX2/FMA, int8), memory planning, ONNX Runtime, llama.cpp / GGUF quantization, latency and memory benchmarking |
-| Backend and full stack | FastAPI, REST APIs, asynchronous workers, Server-Sent Events, React, TypeScript |
-| Linux, containers and CI/CD | Linux, Docker, GitHub Actions, CI/CD, AWS |
-| Integration and test automation | Integration and regression tests, automated release checks, property-based tests, incident diagnostics, latency profiling |
+| Programming and real-time systems | **C**, **C++17/20**, **Python**, **SQL**, Bash, TypeScript, Linux, POSIX threads, multithreading, memory management, PREEMPT_RT |
+| LTE, 5G NR and Open RAN | MAC scheduling, HARQ, RLC AM/UM, PDCP, RRC, NGAP, F1AP, QoS and DRBs, handover, CU/DU integration, RAN slicing and KPIs, 3GPP specifications |
+| Modem, NTN and protocol debugging | Qualcomm modem integration, LEO/MEO/GEO channel emulation, AT commands, QXDM, Wireshark, TShark, GDB, perf, ftrace, VIAVI TM500 |
+| RF and DSP | OFDM timing and frequency sync, EVM, IQ imbalance, CFAR detection, modulation classification, SigMF, PTP timing, ray-traced MIMO channels (DeepMIMO) |
+| Embedded AI and inference | NVIDIA Jetson, Xilinx Zynq RFSoC, quantization, C++ inference kernels (AVX2/FMA, int8), ONNX Runtime, llama.cpp, latency and memory benchmarking |
+| Applied AI/ML | PyTorch, scikit-learn, XGBoost, reinforcement learning (PPO, DQN, bandits), Chronos-2 forecasting, LoRA, SHAP, leakage-safe evaluation |
+| LLMs and RAG | RAG, hybrid retrieval (BM25 + vector), ChromaDB, Ollama, LLM evaluation and calibration |
+| Databases and data engineering | PostgreSQL, DuckDB, SQLite, Redis, data modeling, KPI ingestion pipelines, data-layer authorisation, schema migration analysis |
+| Backend and full stack | FastAPI, REST APIs, Server-Sent Events, React, TypeScript |
+| Testing, CI/CD and tools | GoogleTest, pytest, regression and soak testing, Jenkins, GitHub Actions, Docker, CMake, Git, Gerrit |
 
 ## ✦ Professional experience
 
 | Period | Role | Company | Highlights |
 |--------|------|---------|------------|
-| *Sep 2024 – Present* | Software Engineer, AI Product Engineering | Airspan Networks | Python/FastAPI services, PostgreSQL data models and LangGraph agents with RAG for network incident investigation. Weekly active usage went from **38% to 71%** and task completion from **82% to 94%**. Releases ship on AWS with Docker, GitHub Actions and regression tests. |
-| *Dec 2021 – Aug 2023* | Member of Technical Staff, Backend Systems | Rakuten Symphony | Python REST APIs and asynchronous workers for infrastructure event ingestion, with restart-safe processing on PostgreSQL. SQL query and index fixes cut p95 API latency from **800 ms to 310 ms**. |
+| *May 2025 – Present* | 4G/5G RAN Software Engineer (Contract) | Airspan Networks | C++ LTE MAC scheduling that cut p95 queueing delay from **38 to 24 ms**; HARQ fixes with zero skipped-grant recurrences over **10,000** reconnect cycles; RRC, RLC and PDCP defect fixes; DeepSig wireless ML models integrated on an NVIDIA Jetson. |
+| *Sep 2024 – May 2025* | Modem Software Engineer | Cloud Data Technologies | Qualcomm modem software integration and debugging for LTE and 5G NR; NTN connectivity validated over emulated LEO, MEO and GEO channels with delay, Doppler and fading. |
+| *Dec 2021 – Aug 2023* | Software Engineer, Open RAN L2/L3 | Altiostar Networks (Rakuten Symphony) | Real-time C++ MAC scheduling, with p99 UE selection on ARM cut from **112 to 69 µs**; RLC, PDCP, RRC and NGAP procedures; DU Layer 2 integration with PHY and CU; Python KPI analysis tools. |
 
 ## ✦ Portfolio research and learning projects
 
@@ -106,7 +110,7 @@ These are personal research and learning projects, separate from the professiona
 ## ✦ Toolbox
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,cpp,postgres,cmake,linux,docker,githubactions,pytorch,sklearn,tensorflow,fastapi,aws,ts,react,redis&theme=dark&perline=8" alt="Python, C++, PostgreSQL, CMake, Linux, Docker, GitHub Actions, PyTorch, scikit-learn, TensorFlow, FastAPI, AWS, TypeScript, React, Redis" />
+  <img src="https://skillicons.dev/icons?i=cpp,c,py,linux,bash,cmake,jenkins,docker,githubactions,pytorch,sklearn,tensorflow,postgres,fastapi,redis,react&theme=dark&perline=8" alt="C++, C, Python, Linux, Bash, CMake, Jenkins, Docker, GitHub Actions, PyTorch, scikit-learn, TensorFlow, PostgreSQL, FastAPI, Redis, React" />
 </p>
 
 <p align="center"><a href="mailto:harsha.guntaka31@gmail.com"><b>Email</b></a> &nbsp;·&nbsp; <a href="https://harshaguntaka.com"><b>Website</b></a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/harshaguntaka/"><b>LinkedIn</b></a> &nbsp;·&nbsp; <a href="https://github.com/waveweaver"><b>GitHub</b></a></p>
